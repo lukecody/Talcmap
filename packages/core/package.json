@@ -1,0 +1,37 @@
+{
+  "name": "@talcmap/core",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Talcmap core: board format, geodesy, the Training Area, symbols and exporters. Pure TypeScript, no DOM.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@talcmap/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "milsymbol": "^3.0.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@orbat-mapper/convert-symbology": "^2.0.0",
+    "mil-std-2525": "^0.2.8",
+    "milstandard-e": "^0.2.14",
+    "stanag-app6": "^0.2.0"
+  }
+}

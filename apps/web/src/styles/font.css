@@ -1,0 +1,8 @@
+/* Geist, bundled: the app never fetches a font from anywhere else. One copy, in the style guide. */
+@font-face {
+  font-family: Geist;
+  src: url('../../../../style-guide/fonts/Geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

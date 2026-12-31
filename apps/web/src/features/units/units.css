@@ -1,0 +1,96 @@
+/* Units: the place-a-unit panel and the unit inspector. Shared with the Talc Pack viewer through
+   inspector.tsx, so keep it short. */
+.u-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.u-more .k-btn,
+.k-btn.u-all,
+.k-btn.u-explain {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.k-btn.u-all {
+  justify-self: start;
+}
+.u-reference {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.u-reference details {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+.u-reference details[open] {
+  flex-basis: 100%;
+}
+.u-reference summary {
+  cursor: pointer;
+  font-weight: 550;
+  line-height: 32px;
+  color: var(--ink-2);
+}
+.u-reference .t-parts {
+  padding-top: 6px;
+}
+.t-inspector .u-draw {
+  height: 106px;
+}
+.t-inspector .u-draw svg {
+  max-height: 94px;
+}
+.u-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.u-quick button {
+  width: 48px;
+  height: 44px;
+  border: 1px solid var(--line-2);
+  background: #fff;
+  border-radius: var(--r-md);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+.u-quick button:hover {
+  border-color: #cfd1d8;
+}
+.u-quick button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.u-marks {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.u-moref {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.u-moref summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  list-style-position: inside;
+}
+.u-morein {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+/* The symbol at its own proportions, with room around it, whatever marks and text it carries. */
+.u-draw svg {
+  width: auto;
+  height: auto;
+  max-width: 92%;
+  max-height: 132px;
+}

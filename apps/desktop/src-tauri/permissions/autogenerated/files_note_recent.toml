@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-files-note-recent"
+description = "Enables the files_note_recent command without any pre-configured scope."
+commands.allow = ["files_note_recent"]
+
+[[permission]]
+identifier = "deny-files-note-recent"
+description = "Denies the files_note_recent command without any pre-configured scope."
+commands.deny = ["files_note_recent"]

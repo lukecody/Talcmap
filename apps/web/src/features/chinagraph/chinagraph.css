@@ -1,0 +1,42 @@
+/* The chinagraph pen's controls beside its hint: widths, the eraser and what it takes. */
+.c-widths,
+.c-modes {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+.c-width,
+.c-erase,
+.c-mode {
+  height: 28px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: #fff !important;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.c-width,
+.c-erase {
+  width: 28px;
+  padding: 0;
+}
+.c-mode {
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+.c-width i {
+  display: block;
+  width: 14px;
+  border-radius: 99px;
+  background: currentColor;
+}
+.c-width[aria-pressed='true'],
+.c-erase[aria-pressed='true'],
+.c-mode[aria-pressed='true'] {
+  background: #fff;
+  color: var(--ink) !important;
+}

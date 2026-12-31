@@ -1,0 +1,186 @@
+/* Device preference for the editor only. The map canvas stays separate from
+   tactical marks, user-drawn ink and the capture pipeline. */
+:root[data-low-light],
+[data-low-light] body {
+  color-scheme: dark;
+  background: #11161e;
+}
+[data-low-light] .kit {
+  --bg: #11161e;
+  --panel: #19212c;
+  --head: #1f2a37;
+  --hover: #263342;
+  --sel: #2a384a;
+  --seg: #101722;
+  --line: #303d4e;
+  --line-2: #445467;
+  --ink: #f0f5fb;
+  --ink-2: #ced9e6;
+  --ink-3: #9facbe;
+  --ink-4: #b4c1d1;
+  --accent: #96c5ff;
+  --accent-soft: #223f63;
+  --bad: #ff9f96;
+  --warn: #ffcb79;
+  --ok: #70d9c0;
+}
+[data-low-light] .t-map {
+  filter: brightness(0.74);
+}
+[data-low-light] :is(.t-board, .t-thumb, .k-in, .l-edit, .m-name:focus) {
+  background-color: var(--bg);
+}
+[data-low-light] :is(.k-pop, .k-list, .t-facts, .m-packs, .pl-tree, .pl-scroll, .t-attr) {
+  background-color: var(--panel);
+}
+[data-low-light] :is(.k-scrim, .t-sidescrim) {
+  background: #03080e99;
+}
+[data-low-light] :is(.k-btn, .k-mi) > svg {
+  color: currentColor;
+}
+[data-low-light] :is(.k-mi .r, .t-yline span, .t-xtick),
+[data-low-light] .k-in::placeholder {
+  color: var(--ink-3);
+}
+[data-low-light] :is(a, .t-row[aria-current] .k-count) {
+  color: var(--accent);
+}
+[data-low-light] .t-row[aria-current] .t-name {
+  color: var(--ink) !important;
+}
+[data-low-light] .t-row[aria-current] .k-count {
+  background: #132b47;
+}
+[data-low-light] .t-divider:not(:hover, :focus-visible, :active)::before,
+[data-low-light] .t-preset:not([aria-checked='true']) > span {
+  background: var(--line-2);
+}
+[data-low-light]
+  :is(
+    .k-btn:not(.primary, .accent, .m-danger, .t-remove-preset, [aria-pressed='true']):hover,
+    .t-opt,
+    .t-ech button:not([aria-pressed='true']),
+    .sb-row,
+    .sp-pick
+  ) {
+  background-color: var(--head);
+}
+[data-low-light]
+  :is(
+    .k-btn.primary,
+    .k-btn.accent,
+    .t-pseg button[aria-pressed='true'] b,
+    .t-row[aria-current] .t-pn,
+    .k-tab[aria-selected='true'] span,
+    .m-switch .t-tool[aria-pressed='true']
+  ) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg) !important;
+}
+[data-low-light] :is(.k-btn.m-danger, .k-btn.t-remove-preset) {
+  background: #b63833;
+  border-color: #cf554c;
+}
+[data-low-light] :is(.t-opt:hover, .t-card:hover, .sp-pick:hover) {
+  border-color: var(--accent);
+}
+[data-low-light] .kit :focus-visible {
+  outline-color: #b7dcff;
+}
+[data-low-light] .t-tool-tip {
+  background: var(--panel);
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+[data-low-light] .t-tool-tip kbd {
+  background: var(--sel);
+  color: var(--ink-2);
+}
+/* Hints and messages use --ink for solid backgrounds and inverted buttons. */
+[data-low-light] :is(.t-tip, .t-hint, .k-toast, .m-notice) {
+  --ink: #0d141e;
+  box-shadow:
+    0 0 0 1px #ffffff38,
+    0 4px 18px #0003;
+}
+[data-low-light] .t-profile {
+  color: var(--ok);
+}
+/* Keep printed symbol details on pale paper, even in dark panels. */
+[data-low-light]
+  :is(.u-draw, .sb-stage, .t-pal button, .u-quick button, .g-thumb, .t-sym, .sp-pick .t-svg) {
+  background-color: #cad3dc;
+  color: #142033 !important;
+}
+[data-low-light] :is(.t-sym, .sp-pick .t-svg) {
+  border-radius: var(--r-xs);
+}
+[data-low-light] :is(.t-pal, .u-quick) button[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+[data-low-light] .sb-chip {
+  background: color-mix(in srgb, var(--c) 20%, var(--head));
+}
+[data-low-light] .sb-rh code {
+  color: color-mix(in srgb, var(--c) 55%, white);
+}
+[data-low-light] .sb-issue:not(.bad) {
+  color: var(--warn);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  /* Keep a dark floor to the glass over bright maps, even at minimum opacity. */
+  [data-low-light]
+    [data-glass='on']
+    :is(.t-tools, .t-zoom, .t-read > span, .t-phase, .s-bar, .m-switch) {
+    --ink-2: #e6effa;
+    --ink-4: #d0deee;
+    --line: #ffffff30;
+    --line-2: #ffffff40;
+    background: rgba(12, 21, 33, calc(0.72 + 0.28 * var(--glass-opacity, 0.5)));
+    border-color: var(--line);
+    box-shadow:
+      0 1px 4px #0002,
+      0 5px 12px #0001;
+  }
+  [data-low-light] [data-glass='on'] .t-pseg {
+    background: #0b121e99;
+  }
+  [data-low-light] [data-glass='on'] .t-pseg button:not([aria-pressed='true']) b {
+    background: var(--sel);
+  }
+}
+@media (any-hover: hover) {
+  [data-low-light]
+    .t-board
+    :is(.t-tools, .t-phase, .s-bar, .t-zoom, .m-switch, .t-gref)
+    button:enabled:hover,
+  [data-low-light] .t-top :is(.t-hb, .t-menu):enabled:hover,
+  [data-low-light] .t-top .t-search:hover {
+    color: var(--ink) !important;
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  [data-low-light] .kit .k-btn:is(.primary, .accent):enabled:hover {
+    background: #bbd9ff;
+    color: var(--bg) !important;
+  }
+}
+/* The SVG place names and edge grid labels sit over the dimmed canvas. */
+[data-low-light] [data-key='base-labels'] text {
+  stroke: #c6cdd2;
+  fill: #303846;
+}
+[data-low-light] .t-edge {
+  color: #b9d3f2;
+}
+[data-low-light] :is(.t-ex, .t-ey) {
+  background: #18283ae6;
+}
+/* On narrow screens this caption sits below its bar, over the map. */
+[data-low-light] .t-phase-note {
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  background: #101b2bed;
+}

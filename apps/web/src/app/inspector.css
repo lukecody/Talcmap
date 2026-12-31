@@ -1,0 +1,55 @@
+/* Only selected marks, leaving the tool picker and the symbol browser independent. */
+.t-inspector .k-ph {
+  padding: 10px 12px 10px 22px;
+  border-bottom: 1px solid var(--line);
+  gap: 4px;
+}
+.t-inspector .t-kind {
+  font-weight: 600;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.t-inspector .k-pb {
+  padding-top: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.t-inspector .t-form {
+  gap: 14px;
+}
+.t-inspector .t-form h4 {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 15px;
+}
+.t-inspector .t-form .k-f > span {
+  color: var(--ink-2);
+  font-weight: 550;
+  font-size: 13px;
+}
+.t-inspector .t-form .k-in {
+  border-radius: var(--r-sm);
+}
+.t-inspector .t-form .k-seg {
+  border-radius: var(--r-md);
+}
+.t-inspector .t-form .k-seg button {
+  flex: 1 0 auto;
+  justify-content: center;
+  border-radius: calc(var(--r-md) - 4px);
+}
+.t-inspector .t-form .k-seg:has(> :nth-child(2):last-child) button {
+  flex-basis: 0;
+}
+.t-inspector .t-form .k-seg button[aria-pressed='true'] {
+  font-weight: 600;
+}
+.t-lock-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  background: var(--sel);
+  overflow-wrap: anywhere;
+}

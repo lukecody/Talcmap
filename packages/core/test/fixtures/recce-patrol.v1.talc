@@ -1,0 +1,421 @@
+{
+  "v": 1,
+  "title": "1 Section recce patrol",
+  "sub": "Fictional training scenario · Training Area 4",
+  "active": "patrol",
+  "talcs": [
+    {
+      "id": "patrol",
+      "name": "Patrol",
+      "on": true
+    },
+    {
+      "id": "control",
+      "name": "Control measures",
+      "on": true
+    },
+    {
+      "id": "enemy",
+      "name": "Enemy",
+      "on": true
+    }
+  ],
+  "phases": [
+    {
+      "name": "Patrol base",
+      "note": "H-hour · Leave the patrol base in Ashcombe. Task: confirm the enemy reported at Millbrook bridge. Avoid contact."
+    },
+    {
+      "name": "RV 1",
+      "note": "H+1:30 · Ford the Wend well away from the bridges. Go firm at RV 1 in the wood: stop, look and listen."
+    },
+    {
+      "name": "OP",
+      "note": "H+3:00 · Occupy the OP from behind the crest. Watch OBJ OSPREY, confirm enemy strength and report by radio."
+    }
+  ],
+  "items": [
+    {
+      "id": "obj",
+      "kind": "area",
+      "talc": "control",
+      "name": "OSPREY",
+      "pts": [
+        [
+          4960,
+          3240
+        ],
+        [
+          5200,
+          3160
+        ],
+        [
+          5480,
+          3170
+        ],
+        [
+          5690,
+          3330
+        ],
+        [
+          5680,
+          3620
+        ],
+        [
+          5470,
+          3850
+        ],
+        [
+          5150,
+          3840
+        ],
+        [
+          4940,
+          3570
+        ]
+      ],
+      "from": 0
+    },
+    {
+      "id": "arc",
+      "kind": "ink",
+      "talc": "control",
+      "pts": [
+        [
+          5620,
+          2660
+        ],
+        [
+          5625,
+          2699
+        ],
+        [
+          5631,
+          2737
+        ],
+        [
+          5636,
+          2776
+        ],
+        [
+          5642,
+          2815
+        ],
+        [
+          5647,
+          2853
+        ],
+        [
+          5653,
+          2892
+        ],
+        [
+          5658,
+          2931
+        ],
+        [
+          5663,
+          2970
+        ],
+        [
+          5669,
+          3008
+        ],
+        [
+          5674,
+          3047
+        ],
+        [
+          5680,
+          3086
+        ],
+        [
+          5685,
+          3124
+        ],
+        [
+          5662,
+          3127
+        ],
+        [
+          5638,
+          3129
+        ],
+        [
+          5614,
+          3129
+        ],
+        [
+          5591,
+          3128
+        ],
+        [
+          5567,
+          3126
+        ],
+        [
+          5543,
+          3123
+        ],
+        [
+          5520,
+          3118
+        ],
+        [
+          5497,
+          3112
+        ],
+        [
+          5474,
+          3106
+        ],
+        [
+          5452,
+          3098
+        ],
+        [
+          5430,
+          3089
+        ],
+        [
+          5409,
+          3079
+        ],
+        [
+          5388,
+          3067
+        ],
+        [
+          5367,
+          3055
+        ],
+        [
+          5348,
+          3042
+        ],
+        [
+          5329,
+          3028
+        ],
+        [
+          5311,
+          3012
+        ],
+        [
+          5293,
+          2996
+        ],
+        [
+          5277,
+          2979
+        ],
+        [
+          5261,
+          2961
+        ],
+        [
+          5291,
+          2936
+        ],
+        [
+          5321,
+          2911
+        ],
+        [
+          5351,
+          2886
+        ],
+        [
+          5381,
+          2861
+        ],
+        [
+          5411,
+          2836
+        ],
+        [
+          5440,
+          2811
+        ],
+        [
+          5470,
+          2786
+        ],
+        [
+          5500,
+          2760
+        ],
+        [
+          5530,
+          2735
+        ],
+        [
+          5560,
+          2710
+        ],
+        [
+          5590,
+          2685
+        ],
+        [
+          5620,
+          2660
+        ]
+      ],
+      "from": 2,
+      "color": "#2f62d9"
+    },
+    {
+      "id": "leg0",
+      "kind": "ink",
+      "talc": "patrol",
+      "pts": [
+        [
+          1600,
+          4600
+        ],
+        [
+          1960,
+          4340
+        ],
+        [
+          2330,
+          4060
+        ],
+        [
+          2620,
+          3790
+        ],
+        [
+          2780,
+          3600
+        ],
+        [
+          2930,
+          3420
+        ],
+        [
+          3110,
+          3250
+        ],
+        [
+          3330,
+          3080
+        ]
+      ],
+      "from": 1,
+      "color": "#2f62d9"
+    },
+    {
+      "id": "leg1",
+      "kind": "ink",
+      "talc": "patrol",
+      "pts": [
+        [
+          3330,
+          3080
+        ],
+        [
+          3640,
+          2860
+        ],
+        [
+          3990,
+          2660
+        ],
+        [
+          4320,
+          2540
+        ],
+        [
+          4680,
+          2420
+        ],
+        [
+          5060,
+          2340
+        ],
+        [
+          5420,
+          2350
+        ],
+        [
+          5580,
+          2460
+        ],
+        [
+          5620,
+          2660
+        ]
+      ],
+      "from": 2,
+      "color": "#2f62d9"
+    },
+    {
+      "id": "sect",
+      "kind": "unit",
+      "talc": "patrol",
+      "a": "F",
+      "fn": "inf",
+      "ech": "sec",
+      "des": "1 Sect",
+      "higher": "2 Pl",
+      "hq": false,
+      "planned": false,
+      "note": "Recce patrol. Observe and report; avoid contact.",
+      "pos": {
+        "0": [
+          1600,
+          4600
+        ],
+        "1": [
+          3330,
+          3080
+        ],
+        "2": [
+          5620,
+          2660
+        ]
+      }
+    },
+    {
+      "id": "en-reported",
+      "kind": "unit",
+      "talc": "enemy",
+      "a": "H",
+      "fn": "inf",
+      "ech": "sec",
+      "des": "",
+      "higher": "",
+      "hq": false,
+      "planned": true,
+      "note": "Reported at the bridge, not yet confirmed.",
+      "pos": {
+        "0": [
+          5300,
+          3400
+        ],
+        "2": null
+      }
+    },
+    {
+      "id": "en-confirmed",
+      "kind": "unit",
+      "talc": "enemy",
+      "a": "H",
+      "fn": "inf",
+      "ech": "sec",
+      "des": "",
+      "higher": "",
+      "hq": false,
+      "planned": false,
+      "note": "Confirmed by the OP.",
+      "pos": {
+        "2": [
+          5300,
+          3400
+        ]
+      }
+    }
+  ]
+}

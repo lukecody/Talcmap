@@ -1,0 +1,158 @@
+/* The graphics palette and the controls the drawing tools add. */
+.g-pal {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+.g-q {
+  margin: 8px 16px 0;
+  flex: none;
+}
+.g-jump {
+  display: flex;
+  gap: 4px;
+  padding: 10px 16px 0;
+  overflow-x: auto;
+  flex: none;
+  scrollbar-width: none;
+}
+.g-jump button {
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  border-radius: 99px;
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: var(--ink-3);
+  cursor: pointer;
+  flex: none;
+}
+.g-jump button:hover {
+  background: var(--sel);
+  color: var(--ink);
+}
+.g-body {
+  overflow-y: auto;
+  padding: 4px 10px 24px;
+  flex: 1;
+  min-height: 0;
+  scroll-padding-top: 4px;
+}
+.g-body .k-note {
+  padding: 14px 8px;
+}
+.g-h {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+  margin: 16px 6px 6px;
+}
+.g-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.g-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  background: none;
+  border-radius: calc(var(--r-sm) + 6px);
+  padding: 6px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+}
+.g-item:hover,
+.g-chip:hover {
+  background: var(--sel);
+}
+.g-item[aria-pressed='true'],
+.g-chip[aria-pressed='true'] {
+  background: var(--accent-soft);
+}
+.g-thumb {
+  flex: none;
+  width: 72px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  color: #101012;
+  overflow: hidden;
+}
+.g-words {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.g-words b {
+  font-weight: 500;
+  font-size: 14px;
+}
+.g-words small {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.g-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 4px;
+  padding: 0 2px;
+}
+.g-chip {
+  border: 0;
+  background: none;
+  border-radius: 10px;
+  padding: 4px 2px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--ink-2);
+  min-width: 0;
+}
+.g-chip .g-thumb {
+  width: 60px;
+  height: 38px;
+}
+.g-chip span:last-child {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.g-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.g-presets .k-btn[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.g-preset {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr auto;
+  gap: 8px;
+  align-items: center;
+}
+.g-mils {
+  color: var(--ink-3);
+  font-weight: 400;
+}

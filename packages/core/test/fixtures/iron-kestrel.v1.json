@@ -1,0 +1,632 @@
+{
+ "v": 1,
+ "title": "Exercise IRON KESTREL",
+ "sub": "B Coy group attack · Training Area 4",
+ "active": "t1",
+ "talcs": [
+  {
+   "id": "t1",
+   "name": "Own forces",
+   "on": true
+  },
+  {
+   "id": "t2",
+   "name": "Enemy",
+   "on": true
+  },
+  {
+   "id": "t3",
+   "name": "Control measures",
+   "on": true
+  },
+  {
+   "id": "t4",
+   "name": "Chinagraph",
+   "on": true
+  }
+ ],
+ "phases": [
+  {
+   "name": "Assembly",
+   "note": "B Coy group forms up in Ashcombe. The recce section screens forward towards Long Ridge."
+  },
+  {
+   "name": "Cross the SL",
+   "note": "H-hour 0600. Platoons cross the start line and advance along Axis KESTREL to PL RED."
+  },
+  {
+   "name": "Seize OBJ FALCON",
+   "note": "1 and 2 Platoon clear Millbrook and secure the bridge. 3 Platoon gives fire support from the south bank."
+  },
+  {
+   "name": "Exploit to OBJ HAWK",
+   "note": "2 and 3 Platoon push onto Hartley Down. Expect enemy tanks from Fenwick: anti-tank section covers the road."
+  }
+ ],
+ "items": [
+  {
+   "id": "s1",
+   "kind": "area",
+   "talc": "t3",
+   "name": "FALCON",
+   "pts": [
+    [
+     4950,
+     3050
+    ],
+    [
+     5500,
+     2950
+    ],
+    [
+     5800,
+     3250
+    ],
+    [
+     5650,
+     3650
+    ],
+    [
+     5150,
+     3700
+    ],
+    [
+     4850,
+     3400
+    ]
+   ],
+   "from": 0
+  },
+  {
+   "id": "s2",
+   "kind": "area",
+   "talc": "t3",
+   "name": "HAWK",
+   "pts": [
+    [
+     6300,
+     2050
+    ],
+    [
+     6900,
+     1850
+    ],
+    [
+     7400,
+     2150
+    ],
+    [
+     7300,
+     2700
+    ],
+    [
+     6700,
+     2850
+    ],
+    [
+     6250,
+     2500
+    ]
+   ],
+   "from": 0
+  },
+  {
+   "id": "s3",
+   "kind": "line",
+   "talc": "t3",
+   "name": "",
+   "pts": [
+    [
+     2750,
+     3850
+    ],
+    [
+     2850,
+     4800
+    ],
+    [
+     2950,
+     5900
+    ]
+   ],
+   "from": 0,
+   "type": "sl"
+  },
+  {
+   "id": "s4",
+   "kind": "line",
+   "talc": "t3",
+   "name": "RED",
+   "pts": [
+    [
+     4150,
+     2500
+    ],
+    [
+     4300,
+     4000
+    ],
+    [
+     4450,
+     5000
+    ],
+    [
+     4550,
+     6000
+    ]
+   ],
+   "from": 0,
+   "type": "pl"
+  },
+  {
+   "id": "s5",
+   "kind": "line",
+   "talc": "t3",
+   "name": "BLUE",
+   "pts": [
+    [
+     5950,
+     1300
+    ],
+    [
+     6050,
+     2900
+    ],
+    [
+     6150,
+     4100
+    ],
+    [
+     6300,
+     5200
+    ]
+   ],
+   "from": 0,
+   "type": "pl"
+  },
+  {
+   "id": "s6",
+   "kind": "axis",
+   "talc": "t3",
+   "name": "KESTREL",
+   "pts": [
+    [
+     2250,
+     4950
+    ],
+    [
+     3400,
+     4500
+    ],
+    [
+     4700,
+     3800
+    ],
+    [
+     6050,
+     3000
+    ],
+    [
+     6700,
+     2500
+    ]
+   ],
+   "from": 0
+  },
+  {
+   "id": "s7",
+   "kind": "ink",
+   "talc": "t4",
+   "name": "",
+   "pts": [
+    [
+     5120,
+     3260
+    ],
+    [
+     5200,
+     3180
+    ],
+    [
+     5330,
+     3170
+    ],
+    [
+     5440,
+     3240
+    ],
+    [
+     5480,
+     3370
+    ],
+    [
+     5430,
+     3500
+    ],
+    [
+     5310,
+     3560
+    ],
+    [
+     5180,
+     3530
+    ],
+    [
+     5110,
+     3420
+    ],
+    [
+     5100,
+     3300
+    ],
+    [
+     5140,
+     3230
+    ]
+   ],
+   "from": 0,
+   "color": "#c8372d"
+  },
+  {
+   "id": "s8",
+   "kind": "unit",
+   "talc": "t1",
+   "a": "F",
+   "fn": "mech",
+   "ech": "coy",
+   "des": "B",
+   "higher": "1 KESTREL",
+   "hq": true,
+   "planned": false,
+   "note": "",
+   "pos": {
+    "0": [
+     1250,
+     5150
+    ],
+    "1": [
+     3000,
+     4650
+    ],
+    "2": [
+     4450,
+     4250
+    ],
+    "3": [
+     5600,
+     3750
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "kind": "unit",
+   "talc": "t1",
+   "a": "F",
+   "fn": "mech",
+   "ech": "pl",
+   "des": "1",
+   "higher": "B Coy",
+   "hq": false,
+   "planned": false,
+   "note": "",
+   "pos": {
+    "0": [
+     1850,
+     4950
+    ],
+    "1": [
+     3600,
+     4150
+    ],
+    "2": [
+     5050,
+     3300
+    ],
+    "3": [
+     5450,
+     3150
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "kind": "unit",
+   "talc": "t1",
+   "a": "F",
+   "fn": "mech",
+   "ech": "pl",
+   "des": "2",
+   "higher": "B Coy",
+   "hq": false,
+   "planned": false,
+   "note": "",
+   "pos": {
+    "0": [
+     2250,
+     5250
+    ],
+    "1": [
+     3800,
+     4600
+    ],
+    "2": [
+     5450,
+     3500
+    ],
+    "3": [
+     6650,
+     2450
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "kind": "unit",
+   "talc": "t1",
+   "a": "F",
+   "fn": "mech",
+   "ech": "pl",
+   "des": "3",
+   "higher": "B Coy",
+   "hq": false,
+   "planned": false,
+   "note": "",
+   "pos": {
+    "0": [
+     1700,
+     5500
+    ],
+    "1": [
+     3350,
+     5050
+    ],
+    "2": [
+     4800,
+     4150
+    ],
+    "3": [
+     7050,
+     2700
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "kind": "unit",
+   "talc": "t1",
+   "a": "F",
+   "fn": "recce",
+   "ech": "sec",
+   "des": "R",
+   "higher": "B Coy",
+   "hq": false,
+   "planned": false,
+   "note": "",
+   "pos": {
+    "0": [
+     3550,
+     5050
+    ],
+    "1": [
+     4900,
+     4500
+    ],
+    "2": [
+     5950,
+     3950
+    ],
+    "3": [
+     7700,
+     3200
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "kind": "unit",
+   "talc": "t1",
+   "a": "F",
+   "fn": "eng",
+   "ech": "sec",
+   "des": "E",
+   "higher": "B Coy",
+   "hq": false,
+   "planned": false,
+   "note": "",
+   "pos": {
+    "0": [
+     2450,
+     5700
+    ],
+    "1": [
+     3200,
+     5300
+    ],
+    "2": [
+     5250,
+     3600
+    ],
+    "3": [
+     5300,
+     3450
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "kind": "unit",
+   "talc": "t1",
+   "a": "F",
+   "fn": "at",
+   "ech": "sec",
+   "des": "AT",
+   "higher": "B Coy",
+   "hq": false,
+   "planned": false,
+   "note": "",
+   "pos": {
+    "0": [
+     1050,
+     5600
+    ],
+    "2": [
+     5700,
+     3900
+    ],
+    "3": [
+     6400,
+     3100
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "kind": "unit",
+   "talc": "t1",
+   "a": "F",
+   "fn": "arty",
+   "ech": "coy",
+   "des": "C",
+   "higher": "4 RA",
+   "hq": false,
+   "planned": false,
+   "note": "",
+   "pos": {
+    "0": [
+     600,
+     6250
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "kind": "unit",
+   "talc": "t1",
+   "a": "F",
+   "fn": "med",
+   "ech": "sec",
+   "des": "M",
+   "higher": "B Coy",
+   "hq": false,
+   "planned": false,
+   "note": "",
+   "pos": {
+    "0": [
+     900,
+     4850
+    ],
+    "2": [
+     3500,
+     4600
+    ]
+   }
+  },
+  {
+   "id": "s17",
+   "kind": "unit",
+   "talc": "t2",
+   "a": "H",
+   "fn": "inf",
+   "ech": "pl",
+   "des": "",
+   "higher": "",
+   "hq": false,
+   "planned": false,
+   "note": "",
+   "pos": {
+    "0": [
+     5650,
+     3150
+    ],
+    "2": [
+     6600,
+     2250
+    ],
+    "3": null
+   }
+  },
+  {
+   "id": "s18",
+   "kind": "unit",
+   "talc": "t2",
+   "a": "H",
+   "fn": "inf",
+   "ech": "pl",
+   "des": "",
+   "higher": "",
+   "hq": false,
+   "planned": false,
+   "note": "",
+   "pos": {
+    "0": [
+     6950,
+     2350
+    ],
+    "3": null
+   }
+  },
+  {
+   "id": "s19",
+   "kind": "unit",
+   "talc": "t2",
+   "a": "H",
+   "fn": "armour",
+   "ech": "pl",
+   "des": "",
+   "higher": "",
+   "hq": false,
+   "planned": false,
+   "note": "",
+   "pos": {
+    "0": [
+     8650,
+     2950
+    ],
+    "3": [
+     7750,
+     2750
+    ]
+   }
+  },
+  {
+   "id": "s20",
+   "kind": "unit",
+   "talc": "t2",
+   "a": "H",
+   "fn": "recce",
+   "ech": "sec",
+   "des": "",
+   "higher": "",
+   "hq": false,
+   "planned": false,
+   "note": "",
+   "pos": {
+    "0": [
+     4250,
+     5450
+    ],
+    "1": null
+   }
+  },
+  {
+   "id": "s21",
+   "kind": "unit",
+   "talc": "t2",
+   "a": "H",
+   "fn": "arty",
+   "ech": "coy",
+   "des": "",
+   "higher": "",
+   "hq": false,
+   "planned": true,
+   "note": "",
+   "pos": {
+    "0": [
+     9400,
+     1300
+    ]
+   }
+  }
+ ]
+}

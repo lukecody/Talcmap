@@ -1,0 +1,52 @@
+/* The selection bar. It sits where the drawing tools show their hint. */
+.s-bar {
+  position: absolute;
+  top: 60px;
+  left: calc((100% - var(--ins)) / 2);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  z-index: 3;
+  white-space: nowrap;
+}
+.t-board:has(.t-marking) .s-bar {
+  top: 78px;
+}
+.s-count {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  padding: 0 10px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  border-right: 1px solid var(--line-2);
+}
+.t-surface:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.s-bar .t-tool span {
+  display: none;
+}
+.s-bar .t-tool:focus-visible {
+  outline-offset: -2px;
+}
+
+/* A single selection has a docked inspector. Groups have the full map width. */
+@container board (min-width: 1060px) {
+  .s-bar .t-tool.sm {
+    display: inline-flex;
+    justify-content: center;
+    width: auto;
+    padding: 0 9px;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-2) !important;
+  }
+  .s-bar .t-tool span {
+    display: inline;
+  }
+}

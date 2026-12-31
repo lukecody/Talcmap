@@ -1,0 +1,101 @@
+.t-profile {
+  color: #087c69;
+  font-variant-numeric: tabular-nums;
+}
+.t-profile-value {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.t-profile-value b {
+  font-size: 30px;
+  color: var(--ink);
+  letter-spacing: -0.035em;
+  margin-right: 5px;
+  font-weight: 550;
+}
+.t-plot {
+  position: relative;
+  height: clamp(140px, 27vh, 235px);
+  margin: 12px 75px 30px 14px;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  outline-offset: 5px;
+}
+.t-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.t-yline,
+.t-height-line {
+  position: absolute;
+  left: 0;
+  right: -8px;
+  border-top: 1px dashed #89959f30;
+}
+.t-yline span,
+.t-xtick,
+.t-height {
+  position: absolute;
+  color: #767b83;
+  font:
+    11px ui-monospace,
+    monospace;
+  white-space: nowrap;
+}
+.t-yline span {
+  left: 100%;
+  width: 66px;
+  transform: translateY(-50%);
+  text-align: center;
+}
+.t-xtick {
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+}
+.t-track {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-left: 1px dashed #13745d66;
+}
+.t-height-line {
+  border-color: #087c6966;
+}
+.t-height {
+  left: calc(100% + 10px);
+  min-width: 62px;
+  text-align: center;
+  border-radius: 15px;
+  padding: 5px 6px;
+  background: #087c69;
+  color: white;
+  transform: translateY(-50%);
+}
+.t-live-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #087c691a;
+  transform: translate(-50%, -50%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .t-live-dot {
+    animation: profile-pulse 2.4s ease-out infinite;
+  }
+  @keyframes profile-pulse {
+    50% {
+      box-shadow: 0 0 0 9px #087c6905;
+    }
+  }
+}
+@media (max-width: 520px) {
+  .t-xtick:nth-of-type(even) {
+    display: none;
+  }
+}

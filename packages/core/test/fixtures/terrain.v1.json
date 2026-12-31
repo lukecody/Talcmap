@@ -1,0 +1,181 @@
+{
+ "note": "Reference output of the prototype (src/terrain.js buildTerrain) used to prove the port gives the same ground.",
+ "svgLength": 185654,
+ "svgSha256": "0513c96908281e3da99a80371afa858bc390000e5613b0bafa412c857e7abfcb",
+ "labels": [
+  {
+   "x": 1600,
+   "y": 4340,
+   "text": "Ashcombe",
+   "kind": "town"
+  },
+  {
+   "x": 5300,
+   "y": 3040,
+   "text": "Millbrook",
+   "kind": "town"
+  },
+  {
+   "x": 8700,
+   "y": 2540,
+   "text": "Fenwick",
+   "kind": "town"
+  },
+  {
+   "x": 3900,
+   "y": 2180,
+   "text": "Kestrel Farm",
+   "kind": "farm"
+  },
+  {
+   "x": 6800,
+   "y": 2570,
+   "text": "Hartley Down",
+   "kind": "hill"
+  },
+  {
+   "x": 6800,
+   "y": 2400,
+   "text": "169",
+   "kind": "spot"
+  },
+  {
+   "x": 2500,
+   "y": 1670,
+   "text": "Crow Hill",
+   "kind": "hill"
+  },
+  {
+   "x": 2500,
+   "y": 1500,
+   "text": "140",
+   "kind": "spot"
+  },
+  {
+   "x": 8400,
+   "y": 5870,
+   "text": "Beacon Knap",
+   "kind": "hill"
+  },
+  {
+   "x": 8400,
+   "y": 5700,
+   "text": "152",
+   "kind": "spot"
+  },
+  {
+   "x": 4300,
+   "y": 5620,
+   "text": "Long Ridge",
+   "kind": "hill"
+  },
+  {
+   "x": 4300,
+   "y": 5450,
+   "text": "123",
+   "kind": "spot"
+  },
+  {
+   "x": 7300,
+   "y": 4330,
+   "text": "River Wend",
+   "kind": "water",
+   "rot": 3
+  },
+  {
+   "x": 1450,
+   "y": 2350,
+   "text": "Millpond",
+   "kind": "water"
+  }
+ ],
+ "places": [
+  {
+   "name": "Ashcombe",
+   "x": 1600,
+   "y": 4600
+  },
+  {
+   "name": "Millbrook",
+   "x": 5300,
+   "y": 3300
+  },
+  {
+   "name": "Fenwick",
+   "x": 8700,
+   "y": 2800
+  },
+  {
+   "name": "Kestrel Farm",
+   "x": 3900,
+   "y": 2300
+  },
+  {
+   "name": "Hartley Down",
+   "x": 6800,
+   "y": 2400
+  },
+  {
+   "name": "Crow Hill",
+   "x": 2500,
+   "y": 1500
+  },
+  {
+   "name": "Beacon Knap",
+   "x": 8400,
+   "y": 5700
+  },
+  {
+   "name": "Long Ridge",
+   "x": 4300,
+   "y": 5450
+  },
+  {
+   "name": "Millbrook bridge",
+   "x": 5300,
+   "y": 3420
+  },
+  {
+   "name": "Millpond",
+   "x": 1450,
+   "y": 2650
+  }
+ ],
+ "heights": [
+  {
+   "x": 0,
+   "y": 0,
+   "h": 63.10313656479226
+  },
+  {
+   "x": 5000,
+   "y": 3500,
+   "h": 40.5601044256735
+  },
+  {
+   "x": 6800,
+   "y": 2400,
+   "h": 168.75131139834886
+  },
+  {
+   "x": 1450,
+   "y": 2650,
+   "h": 75.73812024108165
+  },
+  {
+   "x": 9999,
+   "y": 6999,
+   "h": 74.8802711330691
+  },
+  {
+   "x": 5300,
+   "y": 3420,
+   "h": 48.4879117959851
+  },
+  {
+   "x": 123.4,
+   "y": 4567.8,
+   "h": 47.50813653967581
+  }
+ ]
+}

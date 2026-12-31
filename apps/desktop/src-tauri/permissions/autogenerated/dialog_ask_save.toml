@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dialog-ask-save"
+description = "Enables the dialog_ask_save command without any pre-configured scope."
+commands.allow = ["dialog_ask_save"]
+
+[[permission]]
+identifier = "deny-dialog-ask-save"
+description = "Denies the dialog_ask_save command without any pre-configured scope."
+commands.deny = ["dialog_ask_save"]

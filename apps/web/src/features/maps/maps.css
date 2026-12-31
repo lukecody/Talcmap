@@ -1,0 +1,624 @@
+/* Real-world maps: the download frame and cards, the offline maps list, coverage outlines and
+   the notice. Only the editor loads this; the Talc Pack viewer does not. */
+
+/* A card floating over the board: the download form and its progress. (The kit collapses
+   forms with display: contents, so the selector has to outweigh that.) */
+.t-board .m-card {
+  position: absolute;
+  right: calc(var(--ins) + 64px);
+  bottom: 16px;
+  width: min(360px, calc(100% - var(--ins) - 90px));
+  background: var(--panel);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  box-shadow: 0 10px 30px rgba(20, 22, 30, 0.12);
+  padding: 14px 16px 16px;
+  display: grid;
+  gap: 12px;
+  z-index: 5;
+}
+.m-card header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.m-card header b {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.m-card header .k-btn {
+  width: 30px;
+  height: 30px;
+  border-color: transparent;
+  background: none;
+  margin: -4px -6px -4px 0;
+}
+.m-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.m-card p.k-note {
+  color: var(--ink-4);
+}
+.m-card footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.m-card footer .k-note {
+  margin-right: auto;
+  font-size: 12px;
+}
+.m-card .k-in {
+  height: 36px;
+}
+.m-est {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.m-est th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink-2);
+  padding: 3px 0;
+}
+.m-est td {
+  text-align: right;
+  color: var(--ink-4);
+  padding: 3px 0 3px 10px;
+  white-space: nowrap;
+}
+.m-est td:nth-child(2) {
+  color: var(--ink);
+}
+.m-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--seg);
+  overflow: hidden;
+}
+.m-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+  transition: width 0.2s linear;
+}
+.m-progress[data-phase='done'] .m-bar i {
+  background: var(--ok, #2f9e83);
+}
+
+/* The download frame: clear inside, the map dimmed around it. */
+.m-frame {
+  position: absolute;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 0 0 4000px rgba(16, 16, 18, 0.2);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Coverage outlines. */
+.m-coverage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.m-cover {
+  position: absolute;
+  border: 1.5px solid #2f9e83;
+  background: rgba(47, 158, 131, 0.06);
+  border-radius: 3px;
+}
+.m-cover.part {
+  border-style: dashed;
+}
+.m-cover span {
+  position: absolute;
+  left: 6px;
+  top: 5px;
+  max-width: calc(100% - 12px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1f7a64;
+  background: rgba(253, 253, 253, 0.88);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+/* The notice: the same dark pill as a tool's hint, lower down so both can show. */
+.m-notice {
+  position: absolute;
+  bottom: 88px;
+  left: calc((100% - var(--ins)) / 2);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 99px;
+  padding: 5px 5px 5px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+  max-width: calc(100% - var(--ins) - 24px);
+  z-index: 3;
+}
+.m-notice > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.m-notice :focus-visible {
+  outline-color: #fff;
+}
+.m-notice .t-hbtn:only-of-type {
+  margin-right: 0;
+}
+
+/* The offline maps list. */
+.m-packs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: #fff;
+  overflow: hidden;
+}
+.m-pack {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 14px;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.m-pack:last-child {
+  border-bottom: 0;
+}
+.m-pack-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.m-name {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 2px 6px;
+  margin-left: -7px;
+  min-width: 0;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.m-name:hover {
+  border-color: var(--line-2);
+}
+.m-name:focus {
+  border-color: var(--accent);
+  background: #fff;
+  outline: none;
+}
+.m-pack small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+.m-pack small .k-tag {
+  font-style: normal;
+  padding: 1px 6px;
+  font-size: 11px;
+}
+.m-pack-acts {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.m-pack-acts .k-btn {
+  height: 32px;
+  padding: 0 12px;
+}
+.m-pack-acts .k-btn.icon {
+  width: 32px;
+  padding: 0;
+}
+.k-btn.m-danger {
+  background: var(--bad, #c8372d);
+  border-color: var(--bad, #c8372d);
+  color: #fff;
+}
+.m-empty {
+  padding: 8px 0 4px;
+}
+.m-storage {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The row in the Board dialog that names the map. */
+.t-maprow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.t-maprow span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The status line can be longer than "works offline": let it shorten, not wrap. */
+.t-mapstatus {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-mapstatus svg {
+  flex: none;
+}
+
+@container board (max-width: 620px) {
+  .t-board .m-card {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    padding: 12px 14px 14px;
+    gap: 10px;
+  }
+  .m-notice {
+    bottom: 150px;
+    max-width: calc(100% - 16px);
+  }
+}
+@container kit (max-width: 680px) {
+  .m-pack {
+    flex-wrap: wrap;
+  }
+  .m-pack-acts {
+    margin-left: auto;
+  }
+}
+.m-switch {
+  position: absolute;
+  bottom: 62px;
+  right: calc(var(--ins) + 12px);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--panel);
+  box-shadow: 0 2px 10px #14161e13;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  padding: 3px;
+  z-index: 2;
+}
+.m-switch .t-tool {
+  height: 32px;
+  width: 32px;
+  color: var(--ink) !important;
+  font-size: 13px;
+  font-weight: 550;
+}
+.m-switch .m-map-button {
+  display: flex;
+  gap: 5px;
+  width: auto;
+  padding: 0 8px;
+}
+.t-board:has(.m-switch) .t-attr {
+  right: calc(var(--ins) + 238px);
+  bottom: 12px;
+  max-width: calc(100% - var(--ins) - 490px);
+}
+.t-board .m-notice {
+  bottom: 114px;
+}
+.m-location-status {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  width: max-content;
+  max-width: min(300px, 75vw);
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 10px #14161e13;
+}
+.m-switch .t-tool[aria-pressed='true'] {
+  background: var(--accent);
+  color: white !important;
+}
+@container board (max-width: 420px) {
+  .m-switch:has([aria-pressed='true']) .m-map-button[aria-label='Map options'] span {
+    display: none;
+  }
+}
+@container board (max-width:900px) {
+  .t-board:has(.m-switch) .t-attr {
+    bottom: 110px;
+    right: 12px;
+    left: 30px;
+    max-width: none;
+    width: fit-content;
+  }
+  .ins .m-map-button span {
+    display: none;
+  }
+}
+@container board (max-width:560px) {
+  .m-switch {
+    bottom: 128px;
+    right: 8px;
+  }
+  .m-switch .t-tool {
+    min-width: 40px;
+    height: 40px;
+  }
+  .t-board.ins .m-switch {
+    display: none;
+  }
+  .t-board:has(.m-switch) .t-attr {
+    bottom: 182px;
+  }
+  .m-notice .t-hbtn {
+    font-size: 12px;
+    padding: 0 8px;
+    flex: 0 1 auto;
+    white-space: normal;
+    height: auto;
+    min-height: 30px;
+  }
+  .t-board .m-notice {
+    gap: 4px;
+    padding-left: 5px;
+    bottom: 202px;
+    left: calc(50% + 10px);
+    max-width: calc(100% - 36px);
+  }
+}
+.t-board:has(.m-framing)
+  :is(.t-tools, .t-phase, .t-hint, .s-bar, .t-read, .t-insp, .t-attr, .t-zoom) {
+  display: none;
+}
+.t-board .m-framing {
+  top: 12px;
+  right: 12px;
+  bottom: auto;
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  width: 324px;
+  gap: 12px;
+}
+.m-handle {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  touch-action: none;
+  pointer-events: auto;
+}
+.m-handle::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  border-radius: 5px;
+  background: white;
+  border: 2px solid var(--accent);
+  box-shadow: 0 1px 6px #0003;
+}
+.m-cost,
+.m-terrain-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.m-cost strong {
+  color: var(--accent);
+}
+.m-terrain-switch {
+  font-size: 13px;
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.m-terrain-switch i {
+  background: var(--line-2);
+  width: 32px;
+  border-radius: 18px;
+  padding: 2px;
+}
+.m-terrain-switch i::before {
+  content: '';
+  display: block;
+  border-radius: 50%;
+  height: 16px;
+  width: 16px;
+  background: white;
+}
+.m-terrain-switch[aria-checked='true'] i {
+  background: var(--accent);
+}
+.m-terrain-switch[aria-checked='true'] i::before {
+  margin-left: auto;
+}
+.m-framing .k-seg button {
+  flex: 1;
+}
+.m-framing .m-est {
+  font-size: 12px;
+}
+@container board (max-width:810px) {
+  .t-board .m-framing {
+    top: auto;
+    bottom: 8px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: 41%;
+    padding: 10px 14px 0;
+    gap: 6px;
+    scroll-padding-bottom: 60px;
+  }
+  .m-framing footer {
+    position: sticky;
+    bottom: 0;
+    padding: 8px 0 10px;
+    border-top: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .m-framing footer .k-note:not(:empty) {
+    width: 100%;
+  }
+  .m-framing .k-f > span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .m-framing .k-in {
+    height: 32px;
+  }
+}
+
+.m-swatch {
+  width: 24px;
+  height: 20px;
+  flex: none;
+  border-radius: 4px;
+  border: 1px solid #0001;
+  background:
+    linear-gradient(35deg, transparent 44%, #fff 45% 53%, transparent 54%),
+    linear-gradient(130deg, #cfdebe 40%, #efebdf 41% 76%, #aecce5 77%);
+}
+.m-swatch-streets {
+  background:
+    linear-gradient(65deg, transparent 37%, white 38% 49%, transparent 50%),
+    linear-gradient(160deg, #e4e5e6 42%, white 43% 54%, #e4e5e6 55%);
+}
+.m-swatch-greyscale {
+  filter: grayscale(1);
+  background-color: #ccc;
+}
+.m-swatch-relief {
+  background: repeating-radial-gradient(
+    ellipse at 80% 100%,
+    #efead4 0 3px,
+    #b7a887 4px,
+    #f5f1de 5px
+  );
+}
+
+@media (max-height: 690px) {
+  @container board (max-width:560px) {
+    .t-board .m-switch {
+      bottom: 104px;
+    }
+    .m-switch .t-tool {
+      height: 34px;
+    }
+  }
+}
+
+/* The overlay and the map underneath it are independent choices. */
+.m-switch .m-display {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 7px;
+  width: auto;
+  white-space: nowrap;
+}
+.m-display-rule {
+  width: 1px;
+  height: 18px;
+  margin: 0 2px;
+  background: var(--line-2);
+}
+.k-pop .m-density {
+  display: flex;
+  gap: 10px;
+  padding: 9px 10px;
+  align-items: center;
+  font-weight: 550;
+}
+.k-pop .m-density small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 2px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.k-pop .m-density[aria-checked='true'] {
+  background: var(--sel);
+  color: var(--accent);
+}
+.k-pop .m-density[aria-checked='true'] svg {
+  color: var(--accent);
+}
+@container board (max-width:740px) {
+  .m-switch[data-world] .m-display :is(span, svg:last-child),
+  .ins .m-display :is(span, svg:last-child) {
+    display: none;
+  }
+}
+@container board (max-width:560px) {
+  .m-switch[data-world] .m-map-button[aria-label='Map options'] span {
+    display: none;
+  }
+  .m-switch[data-world] .m-display-rule {
+    display: none;
+  }
+}
+@container board (max-width:400px) {
+  .m-switch .m-map-button[aria-label='Map options'] span {
+    display: none;
+  }
+}
+@container board (max-width:350px) {
+  .m-switch .m-display :is(span, svg:last-child) {
+    display: none;
+  }
+}

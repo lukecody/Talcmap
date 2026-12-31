@@ -1,0 +1,156 @@
+/* The app as an installed product: the shell fills what the user can see and stays put, keeps
+   clear of the notch and the home indicator, and does not select text or call up the system's
+   long-press menu while someone is drawing. Loaded after app.css. */
+
+/* The shell never scrolls as a page: no rubber band, no pull-to-refresh, no double-tap zoom. */
+html,
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  position: fixed;
+  inset: 0;
+  height: auto;
+  box-sizing: border-box;
+  /* Keep everything out from under the notch, the rounded corners and the home indicator. The
+     strips left over show the page background, which is the shell's own colour. */
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+/* With the on-screen keyboard up, platform/viewport.ts gives the height that is left; the home
+   indicator is then under the keyboard, so its inset is not needed. */
+html.keyboard-open body {
+  bottom: auto;
+  height: var(--app-height);
+  padding-bottom: 0;
+}
+#kit {
+  height: 100%;
+}
+
+/* Chrome and the board are for pointing at, not for selecting. Text in fields, dialogs and the
+   inspector can still be selected. */
+.t-top,
+.t-side,
+.t-board,
+.t-home .t-homehead,
+.t-card,
+.k-pop,
+.k-toast {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.kit input,
+.kit textarea,
+.kit [contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+.kit img,
+.kit svg {
+  -webkit-user-drag: none;
+}
+/* Lists inside the shell scroll by themselves and do not pass the scroll on to the page. */
+.t-side,
+.t-home,
+.k-db {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* About and install dialogs */
+.t-about .t-abouthead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.t-about .t-abouthead b {
+  display: block;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.t-about .t-abouthead small {
+  color: var(--ink-3);
+}
+.t-facts {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: #fff;
+}
+.t-fact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 14px;
+}
+.t-fact + .t-fact {
+  border-top: 1px solid var(--line);
+}
+.t-fact > span {
+  color: var(--ink-2);
+  margin-right: auto;
+}
+.t-fact > b {
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.t-fact .k-btn {
+  flex: none;
+}
+.t-steps {
+  margin: 0;
+  padding: 0 0 0 22px;
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+}
+.t-share {
+  width: 18px;
+  height: 18px;
+  vertical-align: -4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The toolbar never runs off the board: on a short window (a phone on its side) it scrolls. */
+.t-tools {
+  /* Leave the two map readouts clear of the last tool on short screens. */
+  max-height: calc(100% - 110px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+.t-tools::-webkit-scrollbar {
+  display: none;
+}
+.t-tools > * {
+  flex: none;
+}
+@container board (max-width:560px) {
+  .t-tools {
+    max-height: calc(100% - 68px);
+  }
+  .t-board:has(.t-marking) .t-tools {
+    max-height: calc(100% - 86px);
+  }
+}
+@media (max-height: 520px) {
+  .t-tools,
+  .t-board:has(.t-marking) .t-tools {
+    max-height: calc(100% - 114px);
+  }
+}

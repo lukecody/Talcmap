@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <title>Talcmap Editor — Military Maps and Tactical Overlays</title>
+    <!-- viewport-fit=cover: the app pads itself clear of the notch (styles/platform.css).
+         interactive-widget: where supported, the on-screen keyboard resizes the page. -->
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
+    <meta
+      name="description"
+      content="Create military maps in your browser. Add APP-6 unit symbols, draw routes and control measures, then share a phased briefing that works offline."
+    />
+    <link rel="canonical" href="https://talcmap.com/app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Talcmap" />
+    <meta property="og:url" content="https://talcmap.com/app/" />
+    <meta property="og:title" content="Talcmap Editor — Military Maps and Tactical Overlays" />
+    <meta
+      property="og:description"
+      content="Create military maps in your browser. Add APP-6 unit symbols, draw routes and control measures, then share a phased briefing that works offline."
+    />
+    <meta property="og:image" content="https://talcmap.com/landing/press/talcmap-icon-1024.png" />
+    <meta property="og:image:alt" content="Talcmap logo" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "@id": "https://talcmap.com/app/#software",
+        "name": "Talcmap",
+        "url": "https://talcmap.com/app/",
+        "description": "Free military mapping software for training, tactical planning and wargaming. Draw map overlays, place APP-6 symbols, plan routes and share offline briefings.",
+        "applicationCategory": "UtilitiesApplication",
+        "applicationSubCategory": "Military mapping and tactical planning",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "inLanguage": "en-GB",
+        "featureList": [
+          "Map overlays",
+          "APP-6 military symbols",
+          "Route planning",
+          "Offline briefings"
+        ]
+      }
+    </script>
+    <meta name="theme-color" content="#f4f4f6" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no,date=no,address=no,email=no" />
+    <!-- Installed on iPhone and iPad: its own window, a status bar the app does not draw under. -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Talcmap" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- Every address is relative, so the app works from any folder and inside the desktop app. -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  </head>
+  <body>
+    <noscript>
+      <main
+        style="
+          position: fixed;
+          inset: 0;
+          z-index: 1;
+          overflow: auto;
+          padding: 2rem;
+          font: 1rem/1.5 system-ui;
+        "
+      >
+        <h1>Talcmap military map editor</h1>
+        <p>
+          Talcmap is a free, independent mapping tool for military training, planning practice and
+          wargaming. Use it in your browser without an account.
+        </p>
+        <p>
+          Draw routes and control measures on transparent map layers, place units using APP-6 and
+          MIL-STD-2525 symbols, and organise the plan into phases. Export a Talc Pack so others can
+          step through the briefing offline.
+        </p>
+        <p>Enable JavaScript to use the editor, or <a href="../">read about Talcmap</a>.</p>
+      </main>
+    </noscript>
+    <div class="kit" id="kit"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "@talcmap/desktop",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Talcmap desktop app: a Tauri v2 shell around the web editor, for macOS and Windows.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build",
+    "desktop:build:mac": "tauri build --target universal-apple-darwin",
+    "desktop:build:windows": "tauri build --target x86_64-pc-windows-msvc --bundles nsis",
+    "desktop:build:debug": "tauri build --debug --bundles app",
+    "desktop:selftest": "node scripts/selftest.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

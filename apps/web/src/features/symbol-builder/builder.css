@@ -1,0 +1,251 @@
+/* The symbol builder. Each part of the code has a colour (--c), used on its digits, its row and
+   its mark on the drawing. */
+.k-dlg.wide:has(.sb) {
+  width: min(1060px, calc(100% - 32px));
+}
+.sb {
+  display: grid;
+  grid-template-columns: 372px minmax(0, 1fr);
+  gap: 22px;
+  padding: 2px 24px 16px;
+  min-height: 0;
+  height: min(72vh, 680px);
+}
+.sb-left {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.sb-stage {
+  position: relative;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  overflow: hidden;
+  justify-self: center;
+  max-width: 100%;
+  flex: none;
+}
+.sb-sym {
+  position: absolute;
+  line-height: 0;
+}
+.sb-mark {
+  position: absolute;
+  border: 2px solid var(--c);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 16%, transparent);
+  pointer-events: none;
+}
+.sb-mark.flash {
+  animation: sb-flash 1.6s ease-out forwards;
+}
+@keyframes sb-flash {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.sb-title {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.sb-does {
+  margin: 0 !important;
+}
+.sb-code {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.sb-chip {
+  border: 0;
+  border-bottom: 3px solid var(--c);
+  background: color-mix(in srgb, var(--c) 9%, #fff);
+  color: var(--ink) !important;
+  border-radius: 6px 6px 3px 3px;
+  padding: 5px 6px 3px;
+  font:
+    600 15px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace !important;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.sb-chip:hover,
+.sb-chip:focus-visible {
+  background: color-mix(in srgb, var(--c) 22%, #fff);
+}
+.sb-paste .k-in {
+  font:
+    500 13.5px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace !important;
+  letter-spacing: 0.03em;
+  height: 38px;
+}
+.sb-paste .k-in[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+.sb-issue {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #8a5a00;
+}
+.sb-issue.bad {
+  color: var(--bad);
+}
+.sb-issue code {
+  font:
+    500 12px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  word-break: break-all;
+}
+.sb-letter {
+  margin: 0 !important;
+}
+.sb-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sb-acts .k-btn {
+  height: 32px;
+  padding: 0 11px;
+  font-size: 13px;
+}
+.sb-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  min-width: 0;
+}
+.sb-std {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.sb-rows {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding-right: 4px;
+}
+.sb-row {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--c);
+  border-radius: var(--r-sm);
+  padding: 9px 12px 10px;
+  display: grid;
+  gap: 7px;
+  background: #fff;
+}
+.sb-row:hover,
+.sb-row:focus-within {
+  border-color: color-mix(in srgb, var(--c) 45%, var(--line));
+  border-left-color: var(--c);
+  background: color-mix(in srgb, var(--c) 4%, #fff);
+}
+.sb-rh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.sb-rh code {
+  font:
+    600 14px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--c);
+  letter-spacing: 0.06em;
+}
+.sb-rh b {
+  font-weight: 600;
+}
+.sb-rh .k-mut {
+  font-size: 12px;
+  white-space: normal;
+}
+.sb-ctl {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.sb-ctl .k-in {
+  height: 36px;
+}
+.sb-ctl .k-btn {
+  height: 36px;
+  flex: none;
+}
+.sb-togs {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sb-mean {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.sb-mean b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.sb-mean span {
+  color: var(--ink-4);
+}
+@container kit (max-width: 900px) {
+  .sb {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    flex: 1;
+    overflow-y: auto;
+    padding: 2px 14px 14px;
+    gap: 16px;
+  }
+  .sb-left,
+  .sb-right {
+    flex: none;
+    overflow: visible;
+  }
+  .sb-rows {
+    flex: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+  .sb-stage {
+    align-self: center;
+  }
+}
+/* Below this the kit turns dialogs into sheets from the bottom, edge to edge. */
+@container kit (max-width: 619px) {
+  .k-dlg.wide:has(.sb) {
+    width: 100%;
+  }
+  .k-dlg:has(.sb) .k-df {
+    padding: 10px 14px 14px;
+  }
+}

@@ -1,0 +1,4 @@
+/* Order matters: the font, the shared kit (tokens and k-* components), then Talcmap's own. */
+@import './font.css';
+@import '../../../../style-guide/kit.css';
+@import './app.css';
