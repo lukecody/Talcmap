@@ -1,10 +1,10 @@
 <div align="center">
   <img src="apps/web/public/icons/icon-192.png" width="92" height="92" alt="">
   <h1>Talcmap</h1>
-  <p><strong>A map board for training exercises and wargaming</strong></p>
-  <p>Draw on transparent layers, step through a plan and share a briefing that opens offline.</p>
+  <p><strong>Open-source military map editor for training and wargaming</strong></p>
+  <p>Draw tactical overlays with APP-6 and MIL-STD-2525 symbols. Share a briefing that opens offline.</p>
   <p><a href="https://talcmap.com/app/"><strong>Open the editor ↗</strong></a> · <a href="https://talcmap.com/landing/recce-patrol">View a sample briefing</a> · <a href="https://talcmap.com/download">Download for Mac or Windows ↓</a></p>
-  <p><sub>Web · macOS · Windows · No account required</sub></p>
+  <p><sub>Web · macOS · Windows · MIT licence · No account required</sub></p>
 </div>
 
 <a href="https://talcmap.com/app/">
@@ -21,6 +21,15 @@
 1. **Toggle a layer.** Each transparent overlay is called a *talc*. Hide **Control measures** to see the ground beneath the arrows. The units stay in place.
 2. **Follow one unit.** Switch the layer back on. Start at **Assembly** and step through the phases with <kbd>→</kbd> and <kbd>←</kbd>. Watch how the unit moves while the map stays still.
 3. **Play the briefing.** Press <kbd>B</kbd> to play the plan with captions. Press <kbd>Space</kbd> to pause and <kbd>Esc</kbd> to return to the editor.
+
+<details>
+  <summary><strong>Watch a fictional patrol move through three phases</strong></summary>
+
+[![A blue counter moves between three positions as the phase caption and route change on a fictional map.](docs/images/briefing.gif)](https://talcmap.com/landing/recce-patrol)
+
+[Play the interactive example](https://talcmap.com/landing/recce-patrol) · [Download the 30-second walkthrough](https://raw.githubusercontent.com/lukecody/Talcmap/main/docs/images/walkthrough.mp4)
+
+</details>
 
 ## Read the map
 
@@ -47,6 +56,12 @@ Open **Export** to choose what to send.
 | Work in a GIS | **GeoJSON** | Units and control measures for the current phase |
 
 Boards stay in the [local library](docs/features/platforms.md) of the browser or app you used. To switch devices, export a board file and open it on the other device. Download any real-world map coverage there too.
+
+## Get involved
+
+If Talcmap helped you run an exercise, **star this repository** to find it again. For a first contribution, try the fictional example on your own device and tell us where you got stuck.
+
+[Roadmap](ROADMAP.md) · [Contribution guide](CONTRIBUTING.md) · [Good first issues](https://github.com/lukecody/Talcmap/contribute)
 
 ## Run locally
 
