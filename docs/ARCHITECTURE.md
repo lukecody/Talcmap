@@ -359,6 +359,23 @@ simple }`. Codes outside the simple set get a structural explanation (whose, sym
   list.
 - `geoJsonRing(coords)` closes a ring and winds it anticlockwise. Types: `GeoJsonFeature`,
   `GeoJsonFeatureCollection`, `GeoJsonGeometry`.
+
+Example of exporting a single phase from the fictional demo board (matching
+`packages/core/test/geojson.test.ts`):
+
+```ts
+import { boardToGeoJSON, seedBoard } from '@talcmap/core';
+
+const board = seedBoard(() => 'b-test');
+const fc = boardToGeoJSON(board, { phase: 'p2' });
+```
+
+`fc` is a `FeatureCollection` named `'Exercise IRON KESTREL · Seize OBJ FALCON'` containing the
+`board` summary (`id`, `title`, `sub`), a one-element `phases` array (`{ id: 'p2', index: 2, name: 'Seize OBJ FALCON', note }`),
+and one feature per item present in phase `p2` (units carry `phase`, `phaseName`, and `phaseIndex`
+in `properties` and use their last known position if they did not move in `p2`; units that already
+left are omitted). Unlike a `.talc` board backup, which stores the full multi-phase plan and edit
+history, a single-phase GeoJSON export is a read-only spatial snapshot of that phase for GIS tools.
 - Catalogued graphics also carry `side`, `status`, `symbolSet`, `entity2525D`, `entity2525E` and
   `sidc`. With `geometry: 'drawn'` a graphic's geometry is its generated shape, with
   `controlPoints` and `labels` in its properties.
